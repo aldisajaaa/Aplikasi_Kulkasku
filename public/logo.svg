@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Logo Kulkasku: panci dengan uap berbentuk hati">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc35a"/>
+      <stop offset=".55" stop-color="#ff7a59"/>
+      <stop offset="1" stop-color="#e8457a"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe9dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- uap berbentuk hati -->
+  <path d="M64 50c-2-4-6.5-7-11-7-6 0-10 4.6-10 10 0 9 13 15.5 21 22 8-6.5 21-13 21-22 0-5.4-4-10-10-10-4.5 0-9 3-11 7z" fill="#fff" opacity=".95" transform="translate(0 -14) scale(1) "/>
+  <path d="M42 30c-3-4 3-7 0-11M86 30c-3-4 3-7 0-11" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+  <!-- tutup dan panci -->
+  <rect x="58" y="62" width="12" height="5" rx="2.5" fill="#fff"/>
+  <path d="M30 68h68a4 4 0 0 1 0 8H30a4 4 0 0 1 0-8z" fill="#fff"/>
+  <path d="M34 78h60v18c0 8-6 13-14 13H48c-8 0-14-5-14-13z" fill="url(#pot)"/>
+  <path d="M34 84h-7a4 4 0 0 1 0-8h7M94 84h7a4 4 0 0 0 0-8h-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M46 92h36" stroke="#ff7a59" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</svg>
