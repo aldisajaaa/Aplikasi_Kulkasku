@@ -8,6 +8,8 @@ Cek isi kulkas dan dapatkan rekomendasi resep. Masukkan bahan makanan yang ada d
 - **Rekomendasi resep bawaan**: 39 resep rumahan Indonesia, diurutkan dari yang bisa dimasak sekarang, kurang sedikit, sampai yang perlu belanja. Garam, gula, minyak goreng, air, dan merica dianggap selalu ada.
 - **Ide dari AI**: tombol "Minta ide dari AI" memakai Cloudflare Workers AI untuk menyusun 3 ide masakan dari bahan yang ada.
 - **Daftar belanja**: masukkan bahan yang kurang dari resep dengan satu klik, tambah barang manual, centang yang sudah dibeli, salin, atau kirim ke WhatsApp.
+- **Foto masakan jadi**: foto berlisensi bebas dari Wikipedia/Wikimedia Commons, dengan nama fotografer dan lisensi di setiap foto. Resep tanpa foto memakai ilustrasi bahan utama.
+- **Tanggal & cuaca**: hari dan tanggal, serta cuaca setempat dari [Open-Meteo](https://open-meteo.com/) (gratis untuk penggunaan non-komersial, CC BY 4.0).
 - Tanpa login. Isi kulkas dan daftar belanja disimpan di browser (localStorage).
 
 ## Teknologi
@@ -32,6 +34,9 @@ test/              tes Vitest
 | POST | `/api/rekomendasi` | `{"bahan": ["telur","tahu"]}` atau `"telur, tahu"` | Resep bawaan yang cocok |
 | POST | `/api/belanja` | `{"bahan": [...], "resep": ["nasi-goreng"]}` | Gabungan bahan yang kurang |
 | POST | `/api/ide-ai` | `{"bahan": [...]}` | Ide resep dari Workers AI |
+| GET | `/api/foto` | | Foto masakan per resep (cache 7 hari) |
+| GET | `/api/lokasi` | | Perkiraan lokasi dari IP (Cloudflare) |
+| GET | `/api/cuaca?lat=&lon=` | | Cuaca saat ini (Open-Meteo) |
 | GET | `/api/health` | | Cek status |
 
 ## Menjalankan secara lokal

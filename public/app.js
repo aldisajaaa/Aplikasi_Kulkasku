@@ -10,6 +10,7 @@
   let fridge = load(KEY_FRIDGE, [])
   let shop = load(KEY_SHOP, []) // [{nama, untuk:[], beli:bool}]
   let lastResults = []
+  let fotos = {}
 
   const ic = (n, size) => (window.KulkasIcons ? window.KulkasIcons.svg(n, size) : '')
   const pills = (list) => list.map((k) => `<span class="pill">${ic(k, 18)}${esc(k)}</span>`).join('')
@@ -57,7 +58,9 @@
       }).join('')
       const langkah = m.langkah.map((l) => `<li>${esc(l)}</li>`).join('')
       const btn = m.kurang.length ? `<button type="button" class="secondary small" data-shop="${esc(m.id)}">Tambah ${m.kurang.length} bahan ke Daftar Belanja</button>` : ''
+      const utama = (m.bahan.find((b) => b.utama) || m.bahan[0]).nama
       return `<article class="recipe">
+        ${photo(m.id, m.nama, utama)}
         <div class="recipe-head"><span class="avatar">${ic((m.bahan.find((b) => b.utama) || m.bahan[0]).nama, 40)}</span><h3>${esc(m.nama)}</h3><span class="badge ${cls}">${label}</span></div>
         <p class="meta">${m.waktu} menit · ${m.porsi} porsi · cocok ${m.skor}%</p>
         ${m.kurang.length ? `<div class="kurang"><span>Kurang:</span> ${pills(m.kurang)}</div>` : ''}
@@ -65,6 +68,25 @@
         ${btn}
       </article>`
     }).join('')
+  }
+
+  // Foto masakan jadi, atau ilustrasi bahan utama kalau fotonya tidak ada.
+  function photo(id, nama, utama) {
+    const f = fotos[id]
+    if (!f) return `<div class="photo illus" aria-hidden="true">${ic(utama, 88)}</div>`
+    const credit = [f.credit, f.license].filter(Boolean).map(esc).join(' · ')
+    return `<figure class="photo"><img src="${esc(f.src)}" alt="Foto ${esc(nama)}" loading="lazy" decoding="async"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} onerror="this.closest('figure').classList.add('broken')"/>` +
+      `<figcaption><a href="${esc(f.page)}" target="_blank" rel="noopener">Foto: ${credit || 'Wikimedia Commons'}</a></figcaption></figure>`
+  }
+
+  async function loadFotos() {
+    try {
+      const r = await fetch('/api/foto')
+      if (!r.ok) return
+      const data = await r.json()
+      fotos = data.foto || {}
+      if (lastResults.length) renderResults()
+    } catch {}
   }
 
   function addShop(items, untuk) {
@@ -134,6 +156,7 @@
       if (!r.ok) throw new Error(data.error || 'Gagal')
       window.__aiResep = data.resep
       out.innerHTML = '<p class="hint">Ide dari AI bisa kurang tepat, cek dulu sebelum memasak.</p>' + data.resep.map((x, i) => `<article class="recipe ai-card">
+        <div class="photo illus" aria-hidden="true">${ic(x.bahan[0] || x.nama, 88)}</div>
         <div class="recipe-head"><span class="avatar">${ic(x.bahan[0] || x.nama, 40)}</span><h3>${esc(x.nama)}</h3><span class="badge ai">AI</span></div>
         ${x.waktu ? `<p class="meta">${esc(x.waktu)} menit</p>` : ''}
         ${x.belanja.length ? `<div class="kurang"><span>Perlu dibeli:</span> ${pills(x.belanja)}</div>` : ''}
@@ -162,5 +185,5 @@
   const mascots = $('#hero-mascots')
   if (mascots) mascots.innerHTML = ['wortel', 'sawi', 'tomat', 'brokoli', 'telur'].map((k, i) => `<span class="mascot m${i}">${ic(k, 56)}</span>`).join('')
 
-  renderFridge(); renderShop(); refresh()
+  renderFridge(); renderShop(); refresh(); loadFotos()
 })()

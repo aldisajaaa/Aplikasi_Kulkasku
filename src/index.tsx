@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { parseList } from './ingredients'
 import { buildShoppingList, knownIngredients, matchRecipes } from './match'
 import { suggestWithAi } from './ai'
+import { resolveFotos } from './foto'
 import { Page } from './page'
 
 type Env = { AI?: { run: (model: string, input: unknown) => Promise<unknown> }; AI_MODEL?: string }
@@ -93,6 +94,28 @@ app.get('/api/cuaca', async (c) => {
     console.error('cuaca gagal', e)
     return c.json({ error: 'Gagal menghubungi layanan cuaca.' }, 502)
   }
+})
+
+// Foto masakan jadi (Wikimedia, lisensi bebas). Hasil di-cache di edge selama 7 hari.
+app.get('/api/foto', async (c) => {
+  const cache = (globalThis as any).caches?.default as Cache | undefined
+  const key = new Request(new URL('/api/foto?v=1', c.req.url).toString())
+  if (cache) {
+    const hit = await cache.match(key)
+    if (hit) return hit
+  }
+  const foto = await resolveFotos()
+  const res = new Response(JSON.stringify({ foto }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' },
+  })
+  if (cache && Object.keys(foto).length > 0) {
+    const toStore = res.clone()
+    const stored = new Response(toStore.body, toStore)
+    stored.headers.set('Cache-Control', 'public, max-age=604800')
+    const put = cache.put(key, stored)
+    try { c.executionCtx.waitUntil(put) } catch { await put }
+  }
+  return res
 })
 
 app.get('/api/health', (c) => c.json({ ok: true }))
