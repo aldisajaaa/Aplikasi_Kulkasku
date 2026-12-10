@@ -190,3 +190,27 @@ li.ing { display: flex; align-items: center; gap: 10px; }
 .mascot.m1 { animation-delay: .4s; } .mascot.m2 { animation-delay: .8s; } .mascot.m3 { animation-delay: 1.2s; } .mascot.m4 { animation-delay: 1.6s; }
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
 @media (max-width: 520px) { .hero-mascots .mascot:nth-child(n+4) { display: none; } .hero-mascots .ico { width: 44px; height: 44px; } }
+
+/* Kartu hari ini dan cuaca di header */
+.today {
+  max-width: 680px; margin: 18px auto 0; position: relative; z-index: 1;
+  background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); border-radius: 20px; padding: 14px 16px;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 24px rgba(120,30,20,.15);
+}
+.today-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.today-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.today-date strong { font-size: 19px; font-weight: 700; }
+.today-weather { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+.today-weather .ico { filter: drop-shadow(0 3px 5px rgba(80,20,10,.25)); }
+.w-text { display: flex; flex-direction: column; line-height: 1.2; }
+.w-text strong { font-size: 22px; font-weight: 800; }
+.w-text span { font-size: 14px; }
+.w-text small { font-size: 12px; opacity: .85; }
+.muted-light { font-size: 14px; opacity: .85; }
+.today-tip { margin: 10px 0 0; font-size: 14px; line-height: 1.4; }
+.today-tip:empty { display: none; }
+.today-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.today-foot a { color: #fff; opacity: .8; font-size: 11px; }
+.glass-btn { background: rgba(255,255,255,.25); color: #fff; box-shadow: none; font-size: 13px; padding: 6px 12px; }
+.glass-btn[hidden] { display: none; }

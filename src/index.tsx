@@ -52,6 +52,49 @@ app.post('/api/ide-ai', async (c) => {
   }
 })
 
+// Perkiraan lokasi dari alamat IP (disediakan Cloudflare), dipakai bila izin lokasi tidak diberikan.
+app.get('/api/lokasi', (c) => {
+  const cf = (c.req.raw as any).cf ?? {}
+  const num = (v: unknown) => (v === undefined || v === null || v === '' ? null : Number(v))
+  c.header('Cache-Control', 'private, no-store')
+  return c.json({
+    kota: typeof cf.city === 'string' ? cf.city : null,
+    wilayah: typeof cf.region === 'string' ? cf.region : null,
+    negara: typeof cf.country === 'string' ? cf.country : null,
+    lat: num(cf.latitude),
+    lon: num(cf.longitude),
+    zonaWaktu: typeof cf.timezone === 'string' ? cf.timezone : null,
+  })
+})
+
+// Cuaca dari Open-Meteo (gratis non-komersial, CC BY 4.0) lewat Worker supaya bisa di-cache.
+app.get('/api/cuaca', async (c) => {
+  const lat = Number(c.req.query('lat'))
+  const lon = Number(c.req.query('lon'))
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return c.json({ error: 'Parameter lat dan lon tidak valid.' }, 400)
+  }
+  const q = new URLSearchParams({
+    latitude: lat.toFixed(2), longitude: lon.toFixed(2),
+    current: 'temperature_2m,weather_code,is_day',
+    daily: 'temperature_2m_max,temperature_2m_min',
+    timezone: 'auto', forecast_days: '1',
+  })
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q.toString(), {
+      headers: { 'User-Agent': 'Kulkasku (Cloudflare Worker)' },
+      cf: { cacheTtl: 900, cacheEverything: true },
+    } as RequestInit)
+    if (!r.ok) return c.json({ error: 'Layanan cuaca sedang bermasalah.' }, 502)
+    const data: any = await r.json()
+    c.header('Cache-Control', 'public, max-age=900')
+    return c.json({ current: data.current ?? null, daily: data.daily ?? null })
+  } catch (e) {
+    console.error('cuaca gagal', e)
+    return c.json({ error: 'Gagal menghubungi layanan cuaca.' }, 502)
+  }
+})
+
 app.get('/api/health', (c) => c.json({ ok: true }))
 
 export default app

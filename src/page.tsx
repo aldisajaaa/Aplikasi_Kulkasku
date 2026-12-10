@@ -27,6 +27,22 @@ export const Page: FC<{ known: string[]; aiEnabled: boolean }> = ({ known, aiEna
             <p class="tagline">Seperti ibu yang selalu tahu mau masak apa: buka kulkas, pilih bahan, dan masakan hangat penuh cinta siap dihidangkan.</p>
           </div>
         </div>
+        <section class="today" aria-label="Hari ini dan cuaca">
+          <div class="today-row">
+            <div class="today-date">
+              <span class="today-label">Hari ini</span>
+              <strong id="today-date">&nbsp;</strong>
+            </div>
+            <div class="today-weather" id="weather" aria-live="polite">
+              <span class="muted-light">Memuat cuaca…</span>
+            </div>
+          </div>
+          <p class="today-tip" id="weather-tip"></p>
+          <div class="today-foot">
+            <button type="button" id="loc-btn" class="glass-btn">📍 Pakai lokasi tepat</button>
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener">Data cuaca: Open-Meteo</a>
+          </div>
+        </section>
         <div class="hero-mascots" id="hero-mascots" aria-hidden="true"></div>
       </header>
       <main>
@@ -76,6 +92,7 @@ export const Page: FC<{ known: string[]; aiEnabled: boolean }> = ({ known, aiEna
       </main>
       <footer>Dimasak dengan cinta di dapur rumah. Data tersimpan di browser ini saja. Resep bawaan bersifat panduan umum, sesuaikan dengan selera.</footer>
       <script src="/icons.js" defer></script>
+      <script src="/cuaca.js" defer></script>
       <script src="/app.js" defer></script>
     </body>
   </html>
