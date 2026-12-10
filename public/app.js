@@ -54,12 +54,12 @@
         return `<li class="${missing ? 'missing' : ''}">${esc(b.jumlah)} ${esc(b.nama)}${missing ? ' <em>(belum ada)</em>' : ''}</li>`
       }).join('')
       const langkah = m.langkah.map((l) => `<li>${esc(l)}</li>`).join('')
-      const btn = m.kurang.length ? `<button type="button" class="secondary small" data-shop="${esc(m.id)}">+ Masukkan ${m.kurang.length} bahan ke daftar belanja</button>` : ''
+      const btn = m.kurang.length ? `<button type="button" class="secondary small" data-shop="${esc(m.id)}">Tambah ${m.kurang.length} bahan ke Daftar Belanja</button>` : ''
       return `<article class="recipe">
         <div class="recipe-head"><h3>${esc(m.nama)}</h3><span class="badge ${cls}">${label}</span></div>
-        <p class="meta">⏱ ${m.waktu} menit · 🍽 ${m.porsi} porsi · cocok ${m.skor}%</p>
+        <p class="meta">${m.waktu} menit · ${m.porsi} porsi · cocok ${m.skor}%</p>
         ${m.kurang.length ? `<p class="kurang">Kurang: ${m.kurang.map(esc).join(', ')}</p>` : ''}
-        <details><summary>Lihat bahan &amp; cara masak</summary><h4>Bahan</h4><ul>${bahan}</ul><h4>Cara masak</h4><ol>${langkah}</ol></details>
+        <details><summary>Bahan &amp; Cara Masak</summary><h4>Bahan</h4><ul>${bahan}</ul><h4>Cara masak</h4><ol>${langkah}</ol></details>
         ${btn}
       </article>`
     }).join('')
@@ -85,7 +85,7 @@
     const el = $('#shopping')
     el.innerHTML = shop.length
       ? shop.map((s, i) => `<li class="${s.beli ? 'done' : ''}"><label><input type="checkbox" data-buy="${i}" ${s.beli ? 'checked' : ''}/> <span>${esc(s.nama)}</span></label>${s.untuk.length ? `<small>untuk ${s.untuk.map(esc).join(', ')}</small>` : ''}<button type="button" class="x" aria-label="Hapus ${esc(s.nama)}" data-sdel="${i}">×</button></li>`).join('')
-      : '<li class="muted">Belum ada barang. Tekan tombol "Masukkan ke daftar belanja" di resep.</li>'
+      : '<li class="muted">Belum ada barang. Tekan "Tambah ke Daftar Belanja" di kartu resep.</li>'
     $('#wa-shop').href = 'https://wa.me/?text=' + encodeURIComponent(shopText())
   }
 
@@ -102,7 +102,7 @@
     const id = e.target.dataset?.shop
     if (!id) return
     const m = lastResults.find((x) => x.id === id)
-    if (m) { addShop(m.kurang, m.nama); e.target.textContent = '✓ Sudah masuk daftar belanja'; e.target.disabled = true }
+    if (m) { addShop(m.kurang, m.nama); e.target.textContent = 'Sudah di Daftar Belanja ✓'; e.target.disabled = true }
   })
   $('#shop-form').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#shop-input'); if (i.value.trim()) { addShop(i.value.split(/[,;]+/)); i.value = '' } })
   $('#shopping').addEventListener('change', (e) => {
@@ -133,10 +133,10 @@
       window.__aiResep = data.resep
       out.innerHTML = '<p class="hint">Ide dari AI bisa kurang tepat, cek dulu sebelum memasak.</p>' + data.resep.map((x, i) => `<article class="recipe ai-card">
         <div class="recipe-head"><h3>${esc(x.nama)}</h3><span class="badge ai">AI</span></div>
-        ${x.waktu ? `<p class="meta">⏱ ${esc(x.waktu)} menit</p>` : ''}
+        ${x.waktu ? `<p class="meta">${esc(x.waktu)} menit</p>` : ''}
         ${x.belanja.length ? `<p class="kurang">Perlu dibeli: ${x.belanja.map(esc).join(', ')}</p>` : ''}
-        <details><summary>Lihat bahan &amp; cara masak</summary><h4>Bahan</h4><ul>${x.bahan.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><h4>Cara masak</h4><ol>${x.langkah.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>
-        ${x.belanja.length ? `<button type="button" class="secondary small" data-aishop="${i}">+ Masukkan ke daftar belanja</button>` : ''}
+        <details><summary>Bahan &amp; Cara Masak</summary><h4>Bahan</h4><ul>${x.bahan.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><h4>Cara masak</h4><ol>${x.langkah.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>
+        ${x.belanja.length ? `<button type="button" class="secondary small" data-aishop="${i}">Tambah ke Daftar Belanja</button>` : ''}
       </article>`).join('')
     } catch (err) {
       out.innerHTML = `<p class="error">${esc(err.message || 'Gagal menghubungi AI.')}</p>`
@@ -147,8 +147,13 @@
     const i = e.target.dataset?.aishop
     if (i === undefined) return
     const x = (window.__aiResep || [])[Number(i)]
-    if (x) { addShop(x.belanja, x.nama); e.target.textContent = '✓ Sudah masuk daftar belanja'; e.target.disabled = true }
+    if (x) { addShop(x.belanja, x.nama); e.target.textContent = 'Sudah di Daftar Belanja ✓'; e.target.disabled = true }
   })
+
+  // Tampilkan judul di bilah navigasi setelah judul besar tergulir.
+  const nav = $('#navbar')
+  const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 40)
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
   renderFridge(); renderShop(); refresh()
 })()

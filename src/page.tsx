@@ -10,16 +10,21 @@ export const Page: FC<{ known: string[]; aiEnabled: boolean }> = ({ known, aiEna
       <title>Kulkasku: Cek Isi Kulkas &amp; Rekomendasi Resep</title>
       <meta name="description" content="Masukkan bahan yang ada di kulkas, dapatkan ide masakan dan daftar belanja tambahan." />
       <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>" />
+      <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       <link rel="stylesheet" href="/style.css" />
     </head>
     <body>
-      <header class="top">
-        <h1>🧊 Kulkasku</h1>
-        <p>Cek isi kulkas, dapat ide masakan, dan susun daftar belanja.</p>
-      </header>
+      <nav class="navbar" id="navbar" aria-hidden="true"><span>Kulkasku</span></nav>
       <main>
+        <header class="large-title">
+          <h1>Kulkasku</h1>
+          <p>Cek isi kulkas, dapat ide masakan, dan susun daftar belanja.</p>
+        </header>
+        <h2 class="section-title">Isi Kulkas</h2>
         <section class="card">
-          <h2>1. Isi kulkasku</h2>
           <form id="add-form" class="row" autocomplete="off">
             <input id="bahan-input" list="bahan-list" placeholder="Ketik bahan, pisahkan dengan koma (mis. telur, tahu)" aria-label="Bahan" />
             <button type="submit">Tambah</button>
@@ -37,19 +42,19 @@ export const Page: FC<{ known: string[]; aiEnabled: boolean }> = ({ known, aiEna
           </div>
         </section>
 
-        <section class="card">
-          <h2>2. Rekomendasi resep</h2>
+        <h2 class="section-title">Rekomendasi Resep</h2>
+        <section class="card plain">
           <div id="results"><p class="muted">Tambahkan bahan dulu untuk melihat ide masakan.</p></div>
           {aiEnabled ? (
             <div class="ai">
-              <button type="button" id="ai-btn" class="secondary">✨ Minta ide dari AI</button>
+              <button type="button" id="ai-btn" class="secondary">Minta Ide dari AI</button>
               <div id="ai-results"></div>
             </div>
           ) : null}
         </section>
 
+        <h2 class="section-title">Daftar Belanja</h2>
         <section class="card">
-          <h2>3. Daftar belanja</h2>
           <form id="shop-form" class="row" autocomplete="off">
             <input id="shop-input" placeholder="Tambah barang manual" aria-label="Barang belanja" />
             <button type="submit">Tambah</button>
