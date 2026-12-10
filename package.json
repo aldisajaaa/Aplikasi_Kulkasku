@@ -1,0 +1,22 @@
+{
+  "name": "kulkasku",
+  "version": "0.1.0",
+  "description": "Kulkasku: cek isi kulkas, rekomendasi resep, dan daftar belanja",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^5.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.0"
+  },
+  "private": true,
+  "type": "module"
+}
