@@ -49,7 +49,7 @@ npm run dev       # http://localhost:8787
 
 1. Buka dashboard Cloudflare, **Workers & Pages** lalu **Create** dan pilih **Import a repository**.
 2. Hubungkan akun GitHub dan pilih repo `Aplikasi_Kulkasku`.
-3. Biarkan build command kosong dan deploy command `npx wrangler deploy`. Nama Worker harus `kulkasku` (sama dengan `name` di `wrangler.jsonc`).
+3. Biarkan build command kosong dan deploy command `npx wrangler deploy`. Nama Worker harus `aplikasi-kulkasku` (sama dengan `name` di `wrangler.jsonc`).
 4. Setelah itu, setiap push ke `main` otomatis ter-deploy.
 
 Model AI bisa diganti lewat variabel `AI_MODEL` di `wrangler.jsonc`. Nilai bawaannya `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. Cek [katalog model Workers AI](https://developers.cloudflare.com/workers-ai/models/) karena daftar model bisa berubah.
