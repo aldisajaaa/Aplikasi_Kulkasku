@@ -11,6 +11,8 @@
   let shop = load(KEY_SHOP, []) // [{nama, untuk:[], beli:bool}]
   let lastResults = []
 
+  const ic = (n, size) => (window.KulkasIcons ? window.KulkasIcons.svg(n, size) : '')
+  const pills = (list) => list.map((k) => `<span class="pill">${ic(k, 18)}${esc(k)}</span>`).join('')
   const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim()
 
   function addFridge(text) {
@@ -24,7 +26,7 @@
   function renderFridge() {
     const el = $('#fridge')
     el.innerHTML = fridge.length
-      ? fridge.map((b, i) => `<span class="chip">${esc(b)}<button type="button" aria-label="Hapus ${esc(b)}" data-del="${i}">×</button></span>`).join('')
+      ? fridge.map((b, i) => `<span class="chip">${ic(b, 22)}${esc(b)}<button type="button" aria-label="Hapus ${esc(b)}" data-del="${i}">×</button></span>`).join('')
       : '<p class="muted">Kulkas masih kosong.</p>'
   }
 
@@ -51,14 +53,14 @@
       const [label, cls] = STATUS[m.status]
       const bahan = m.bahan.map((b) => {
         const missing = m.kurang.includes(b.nama)
-        return `<li class="${missing ? 'missing' : ''}">${esc(b.jumlah)} ${esc(b.nama)}${missing ? ' <em>(belum ada)</em>' : ''}</li>`
+        return `<li class="ing ${missing ? 'missing' : ''}">${ic(b.nama, 22)}<span>${esc(b.jumlah)} ${esc(b.nama)}</span>${missing ? ' <em>(belum ada)</em>' : ''}</li>`
       }).join('')
       const langkah = m.langkah.map((l) => `<li>${esc(l)}</li>`).join('')
       const btn = m.kurang.length ? `<button type="button" class="secondary small" data-shop="${esc(m.id)}">Tambah ${m.kurang.length} bahan ke Daftar Belanja</button>` : ''
       return `<article class="recipe">
-        <div class="recipe-head"><h3>${esc(m.nama)}</h3><span class="badge ${cls}">${label}</span></div>
+        <div class="recipe-head"><span class="avatar">${ic((m.bahan.find((b) => b.utama) || m.bahan[0]).nama, 40)}</span><h3>${esc(m.nama)}</h3><span class="badge ${cls}">${label}</span></div>
         <p class="meta">${m.waktu} menit · ${m.porsi} porsi · cocok ${m.skor}%</p>
-        ${m.kurang.length ? `<p class="kurang">Kurang: ${m.kurang.map(esc).join(', ')}</p>` : ''}
+        ${m.kurang.length ? `<div class="kurang"><span>Kurang:</span> ${pills(m.kurang)}</div>` : ''}
         <details><summary>Bahan &amp; Cara Masak</summary><h4>Bahan</h4><ul>${bahan}</ul><h4>Cara masak</h4><ol>${langkah}</ol></details>
         ${btn}
       </article>`
@@ -84,7 +86,7 @@
   function renderShop() {
     const el = $('#shopping')
     el.innerHTML = shop.length
-      ? shop.map((s, i) => `<li class="${s.beli ? 'done' : ''}"><label><input type="checkbox" data-buy="${i}" ${s.beli ? 'checked' : ''}/> <span>${esc(s.nama)}</span></label>${s.untuk.length ? `<small>untuk ${s.untuk.map(esc).join(', ')}</small>` : ''}<button type="button" class="x" aria-label="Hapus ${esc(s.nama)}" data-sdel="${i}">×</button></li>`).join('')
+      ? shop.map((s, i) => `<li class="${s.beli ? 'done' : ''}"><label><input type="checkbox" data-buy="${i}" ${s.beli ? 'checked' : ''}/> ${ic(s.nama, 26)}<span>${esc(s.nama)}</span></label>${s.untuk.length ? `<small>untuk ${s.untuk.map(esc).join(', ')}</small>` : ''}<button type="button" class="x" aria-label="Hapus ${esc(s.nama)}" data-sdel="${i}">×</button></li>`).join('')
       : '<li class="muted">Belum ada barang. Tekan "Tambah ke Daftar Belanja" di kartu resep.</li>'
     $('#wa-shop').href = 'https://wa.me/?text=' + encodeURIComponent(shopText())
   }
@@ -132,10 +134,10 @@
       if (!r.ok) throw new Error(data.error || 'Gagal')
       window.__aiResep = data.resep
       out.innerHTML = '<p class="hint">Ide dari AI bisa kurang tepat, cek dulu sebelum memasak.</p>' + data.resep.map((x, i) => `<article class="recipe ai-card">
-        <div class="recipe-head"><h3>${esc(x.nama)}</h3><span class="badge ai">AI</span></div>
+        <div class="recipe-head"><span class="avatar">${ic(x.bahan[0] || x.nama, 40)}</span><h3>${esc(x.nama)}</h3><span class="badge ai">AI</span></div>
         ${x.waktu ? `<p class="meta">${esc(x.waktu)} menit</p>` : ''}
-        ${x.belanja.length ? `<p class="kurang">Perlu dibeli: ${x.belanja.map(esc).join(', ')}</p>` : ''}
-        <details><summary>Bahan &amp; Cara Masak</summary><h4>Bahan</h4><ul>${x.bahan.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><h4>Cara masak</h4><ol>${x.langkah.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>
+        ${x.belanja.length ? `<div class="kurang"><span>Perlu dibeli:</span> ${pills(x.belanja)}</div>` : ''}
+        <details><summary>Bahan &amp; Cara Masak</summary><h4>Bahan</h4><ul>${x.bahan.map((b) => `<li class="ing">${ic(b, 22)}<span>${esc(b)}</span></li>`).join('')}</ul><h4>Cara masak</h4><ol>${x.langkah.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>
         ${x.belanja.length ? `<button type="button" class="secondary small" data-aishop="${i}">Tambah ke Daftar Belanja</button>` : ''}
       </article>`).join('')
     } catch (err) {
@@ -154,6 +156,11 @@
   const nav = $('#navbar')
   const onScroll = () => nav && nav.classList.toggle('scrolled', window.scrollY > 40)
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
+
+  // Ikon untuk tombol tambah cepat dan maskot di header.
+  document.querySelectorAll('[data-quick]').forEach((b) => { b.textContent = b.dataset.quick; b.insertAdjacentHTML('afterbegin', ic(b.dataset.quick, 20)) })
+  const mascots = $('#hero-mascots')
+  if (mascots) mascots.innerHTML = ['wortel', 'sawi', 'tomat', 'brokoli', 'telur'].map((k, i) => `<span class="mascot m${i}">${ic(k, 56)}</span>`).join('')
 
   renderFridge(); renderShop(); refresh()
 })()

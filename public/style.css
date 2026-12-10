@@ -167,3 +167,26 @@ li.missing em { font-style: normal; color: var(--label-2); }
 footer { text-align: center; color: var(--label-2); font-size: 12px; padding: 8px 24px calc(24px + env(safe-area-inset-bottom)); max-width: 680px; margin: 0 auto; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Ikon bahan bergaya kawaii */
+.ico { flex: none; display: inline-block; vertical-align: middle; filter: drop-shadow(0 1px 1px rgba(120,60,30,.12)); }
+.chip .ico { margin-left: -4px; }
+.chip.ghost { padding: 4px 12px 4px 6px; gap: 6px; }
+.recipe-head { align-items: center; }
+.recipe-head h3 { flex: 1; }
+.avatar { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--grad-soft), var(--fill); }
+details ul:has(li.ing) { list-style: none; padding-left: 0; }
+li.ing { display: flex; align-items: center; gap: 10px; }
+.kurang { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kurang > span:first-child { margin-right: 2px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 4px; border-radius: 999px; background: var(--fill); color: var(--label); font-size: 13px; }
+.shop li label .ico { margin-right: -2px; }
+
+/* Maskot sayur di header */
+.hero { padding-bottom: 100px; }
+.hero-mascots { position: absolute; right: 12px; bottom: 34px; display: flex; gap: 2px; z-index: 1; }
+.mascot { display: inline-block; animation: bob 3.2s ease-in-out infinite; }
+.mascot .ico { filter: drop-shadow(0 4px 6px rgba(120,30,20,.25)); }
+.mascot.m1 { animation-delay: .4s; } .mascot.m2 { animation-delay: .8s; } .mascot.m3 { animation-delay: 1.2s; } .mascot.m4 { animation-delay: 1.6s; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+@media (max-width: 520px) { .hero-mascots .mascot:nth-child(n+4) { display: none; } .hero-mascots .ico { width: 44px; height: 44px; } }

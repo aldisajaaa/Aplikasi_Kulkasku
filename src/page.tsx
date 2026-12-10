@@ -27,6 +27,7 @@ export const Page: FC<{ known: string[]; aiEnabled: boolean }> = ({ known, aiEna
             <p class="tagline">Seperti ibu yang selalu tahu mau masak apa: buka kulkas, pilih bahan, dan masakan hangat penuh cinta siap dihidangkan.</p>
           </div>
         </div>
+        <div class="hero-mascots" id="hero-mascots" aria-hidden="true"></div>
       </header>
       <main>
         <h2 class="section-title">🥬 Isi Kulkas</h2>
@@ -74,6 +75,7 @@ export const Page: FC<{ known: string[]; aiEnabled: boolean }> = ({ known, aiEna
         </section>
       </main>
       <footer>Dimasak dengan cinta di dapur rumah. Data tersimpan di browser ini saja. Resep bawaan bersifat panduan umum, sesuaikan dengan selera.</footer>
+      <script src="/icons.js" defer></script>
       <script src="/app.js" defer></script>
     </body>
   </html>
